@@ -11,6 +11,7 @@ enum class CatalogScreen(val title: String, val section: Section) {
     Shapes("Shape", Section.Foundations),
     Elevation("Elevation", Section.Foundations),
     Buttons("Buttons", Section.Components),
+    TextFields("Text fields", Section.Components),
     ;
 
     enum class Section(val title: String) {
