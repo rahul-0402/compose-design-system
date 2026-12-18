@@ -6,3 +6,8 @@ plugins {
 android {
     namespace = "dev.rahulghag.designsystem"
 }
+
+dependencies {
+    api(libs.androidx.compose.ui)
+    api(libs.androidx.compose.material3)
+}
