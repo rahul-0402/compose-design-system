@@ -24,3 +24,12 @@ Requires JDK 17+ and the Android SDK (API 37.2).
 | Module | What it holds |
 |---|---|
 | `:designsystem` | Tokens, theme and components |
+| `:catalog` | App with one page per token group and component, light/dark toggle |
+
+## Catalog
+
+```bash
+./gradlew :catalog:installDebug
+```
+
+Every page is an entry in `CatalogScreen`. Adding one makes the `when` in `CatalogApp.kt` stop compiling until the page has a screen, so a component can't be added to the list without one.

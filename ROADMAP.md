@@ -6,7 +6,7 @@ Goal: a small, opinionated Compose design system that a real app could adopt —
 - [x] Project setup using the conventions from [android-build-logic](https://github.com/rahul-0402/android-build-logic)
 - [x] Tokens: color (light/dark), typography, spacing, shape, elevation
 - [x] `AppTheme` with `CompositionLocal`s for tokens, Material 3 interop
-- [ ] Catalog app skeleton (one screen per component)
+- [x] Catalog app skeleton (one screen per component)
 
 ## Milestone 2 — Core components
 - [ ] Buttons (primary, secondary, tertiary, destructive; loading + disabled states)
