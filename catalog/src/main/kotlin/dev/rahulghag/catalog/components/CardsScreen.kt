@@ -1,9 +1,6 @@
 package dev.rahulghag.catalog.components
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.size
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -13,11 +10,11 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import dev.rahulghag.catalog.foundations.TokenLabel
 import dev.rahulghag.catalog.foundations.TokenList
 import dev.rahulghag.designsystem.components.CardStyle
+import dev.rahulghag.designsystem.components.DsAvatar
 import dev.rahulghag.designsystem.components.DsCard
 import dev.rahulghag.designsystem.components.DsListItem
 import dev.rahulghag.designsystem.theme.AppTheme
@@ -66,7 +63,7 @@ private fun ListItemsCard() {
         DsListItem(
             headline = "Rahul Ghag",
             supporting = "Leading content",
-            leading = { Initials("RG") },
+            leading = { DsAvatar(name = "Rahul Ghag") },
             onClick = {},
         )
         HorizontalDivider(color = AppTheme.colors.surfaceVariant)
@@ -75,18 +72,5 @@ private fun ListItemsCard() {
             supporting = "Trailing switch keeps its own focus",
             trailing = { Switch(checked = notifications, onCheckedChange = { notifications = it }) },
         )
-    }
-}
-
-// Placeholder until the avatar component lands.
-@Composable
-private fun Initials(text: String) {
-    Box(
-        modifier = Modifier
-            .size(AppTheme.spacing.xxl + AppTheme.spacing.sm)
-            .background(AppTheme.colors.primaryContainer, AppTheme.shapes.full),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(text, style = AppTheme.typography.labelLarge, color = AppTheme.colors.onPrimaryContainer)
     }
 }

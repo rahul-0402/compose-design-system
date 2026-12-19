@@ -18,6 +18,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.painterResource
 import dev.rahulghag.catalog.components.ButtonsScreen
 import dev.rahulghag.catalog.components.CardsScreen
+import dev.rahulghag.catalog.components.ChipsBadgesAvatarsScreen
 import dev.rahulghag.catalog.components.TextFieldsScreen
 import dev.rahulghag.catalog.foundations.ColorsScreen
 import dev.rahulghag.catalog.foundations.ElevationScreen
@@ -88,5 +89,6 @@ private fun CatalogContent(screen: CatalogScreen?, contentPadding: PaddingValues
         CatalogScreen.Buttons -> ButtonsScreen(contentPadding)
         CatalogScreen.TextFields -> TextFieldsScreen(contentPadding)
         CatalogScreen.Cards -> CardsScreen(contentPadding)
+        CatalogScreen.ChipsBadgesAvatars -> ChipsBadgesAvatarsScreen(contentPadding)
     }
 }
