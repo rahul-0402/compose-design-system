@@ -17,7 +17,7 @@ Goal: a small, opinionated Compose design system that a real app could adopt —
 
 ## Milestone 3 — Feedback and overlays
 - [x] Snackbar / toast host
-- [ ] Dialogs and bottom sheets
+- [x] Dialogs and bottom sheets
 - [ ] Empty, loading and error states
 - [ ] Skeleton loaders
 
