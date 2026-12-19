@@ -9,9 +9,9 @@ Goal: a small, opinionated Compose design system that a real app could adopt —
 - [x] Catalog app skeleton (one screen per component)
 
 ## Milestone 2 — Core components
-- [ ] Buttons (primary, secondary, tertiary, destructive; loading + disabled states)
-- [ ] Text fields (with error, helper text, character counter)
-- [ ] Cards and list items
+- [x] Buttons (primary, secondary, tertiary, destructive; loading + disabled states)
+- [x] Text fields (with error, helper text, character counter)
+- [x] Cards and list items
 - [ ] Chips, badges, avatars
 - [ ] Top app bar and bottom navigation
 
