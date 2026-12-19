@@ -15,10 +15,12 @@ enum class CatalogScreen(val title: String, val section: Section) {
     Cards("Cards and list items", Section.Components),
     ChipsBadgesAvatars("Chips, badges and avatars", Section.Components),
     Bars("Top app bar and navigation bar", Section.Components),
+    Snackbar("Snackbar", Section.Feedback),
     ;
 
     enum class Section(val title: String) {
         Foundations("Foundations"),
         Components("Components"),
+        Feedback("Feedback and overlays"),
     }
 }
