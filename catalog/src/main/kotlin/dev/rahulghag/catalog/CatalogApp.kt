@@ -13,6 +13,7 @@ import dev.rahulghag.catalog.components.BarsScreen
 import dev.rahulghag.catalog.components.ButtonsScreen
 import dev.rahulghag.catalog.components.CardsScreen
 import dev.rahulghag.catalog.components.ChipsBadgesAvatarsScreen
+import dev.rahulghag.catalog.components.DialogsSheetsScreen
 import dev.rahulghag.catalog.components.SnackbarScreen
 import dev.rahulghag.catalog.components.TextFieldsScreen
 import dev.rahulghag.catalog.foundations.ColorsScreen
@@ -89,5 +90,6 @@ private fun CatalogContent(screen: CatalogScreen?, contentPadding: PaddingValues
         CatalogScreen.ChipsBadgesAvatars -> ChipsBadgesAvatarsScreen(contentPadding)
         CatalogScreen.Bars -> BarsScreen(contentPadding)
         CatalogScreen.Snackbar -> SnackbarScreen(contentPadding)
+        CatalogScreen.DialogsSheets -> DialogsSheetsScreen(contentPadding)
     }
 }
