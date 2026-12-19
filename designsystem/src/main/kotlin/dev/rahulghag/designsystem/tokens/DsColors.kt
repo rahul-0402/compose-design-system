@@ -6,6 +6,9 @@ import androidx.compose.ui.graphics.Color
 /**
  * Semantic colour roles. Every `onX` colour is meant to be drawn on top of `x`, and each pair
  * meets WCAG AA contrast (4.5:1) in both themes. ColorContrastTest enforces this.
+ *
+ * The inverse roles are for the rare element that should stand out against the rest of the screen,
+ * like a snackbar: a dark surface in light theme and a light one in dark theme.
  */
 @Immutable
 data class DsColors(
@@ -24,6 +27,9 @@ data class DsColors(
     val surfaceVariant: Color,
     val onSurfaceVariant: Color,
     val outline: Color,
+    val inverseSurface: Color,
+    val onInverseSurface: Color,
+    val inversePrimary: Color,
     val error: Color,
     val onError: Color,
     val success: Color,
@@ -49,6 +55,9 @@ fun lightColors(): DsColors = DsColors(
     surfaceVariant = Palette.Neutral95,
     onSurfaceVariant = Palette.NeutralVariant30,
     outline = Palette.NeutralVariant50,
+    inverseSurface = Palette.Neutral17,
+    onInverseSurface = Palette.Neutral95,
+    inversePrimary = Palette.Teal80,
     error = Palette.Red40,
     onError = Palette.White,
     success = Palette.Green40,
@@ -74,6 +83,9 @@ fun darkColors(): DsColors = DsColors(
     surfaceVariant = Palette.Neutral17,
     onSurfaceVariant = Palette.NeutralVariant80,
     outline = Palette.NeutralVariant60,
+    inverseSurface = Palette.Neutral90,
+    onInverseSurface = Palette.Neutral17,
+    inversePrimary = Palette.Teal40,
     error = Palette.Red80,
     onError = Palette.Red20,
     success = Palette.Green80,

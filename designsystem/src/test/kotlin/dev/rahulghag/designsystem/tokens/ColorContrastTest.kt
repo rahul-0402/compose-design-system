@@ -45,6 +45,8 @@ class ColorContrastTest {
         "onError/error" to (c.onError to c.error),
         "onSuccess/success" to (c.onSuccess to c.success),
         "onWarning/warning" to (c.onWarning to c.warning),
+        "onInverseSurface/inverseSurface" to (c.onInverseSurface to c.inverseSurface),
+        "inversePrimary/inverseSurface" to (c.inversePrimary to c.inverseSurface),
     )
 
     private fun contrast(a: Color, b: Color): Double {

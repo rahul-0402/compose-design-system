@@ -21,6 +21,8 @@ class MaterialInteropTest {
         assertEquals(tokens.surfaceVariant, scheme.surfaceVariant)
         assertEquals(tokens.outline, scheme.outline)
         assertEquals(tokens.error, scheme.error)
+        assertEquals(tokens.inverseSurface, scheme.inverseSurface)
+        assertEquals(tokens.inversePrimary, scheme.inversePrimary)
     }
 
     @Test
@@ -31,7 +33,7 @@ class MaterialInteropTest {
         assertEquals(tokens.background, scheme.background)
         assertEquals(tokens.onSurface, scheme.onSurface)
         // A role we don't override should come from Material's dark defaults, not the light ones.
-        assertEquals(darkColorScheme().inverseSurface, scheme.inverseSurface)
+        assertEquals(darkColorScheme().tertiary, scheme.tertiary)
     }
 
     @Test
