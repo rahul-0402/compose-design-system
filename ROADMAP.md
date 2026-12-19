@@ -12,7 +12,7 @@ Goal: a small, opinionated Compose design system that a real app could adopt —
 - [x] Buttons (primary, secondary, tertiary, destructive; loading + disabled states)
 - [x] Text fields (with error, helper text, character counter)
 - [x] Cards and list items
-- [ ] Chips, badges, avatars
+- [x] Chips, badges, avatars
 - [ ] Top app bar and bottom navigation
 
 ## Milestone 3 — Feedback and overlays
