@@ -14,7 +14,9 @@ import dev.rahulghag.catalog.components.ButtonsScreen
 import dev.rahulghag.catalog.components.CardsScreen
 import dev.rahulghag.catalog.components.ChipsBadgesAvatarsScreen
 import dev.rahulghag.catalog.components.DialogsSheetsScreen
+import dev.rahulghag.catalog.components.SkeletonsScreen
 import dev.rahulghag.catalog.components.SnackbarScreen
+import dev.rahulghag.catalog.components.StatesScreen
 import dev.rahulghag.catalog.components.TextFieldsScreen
 import dev.rahulghag.catalog.foundations.ColorsScreen
 import dev.rahulghag.catalog.foundations.ElevationScreen
@@ -91,5 +93,7 @@ private fun CatalogContent(screen: CatalogScreen?, contentPadding: PaddingValues
         CatalogScreen.Bars -> BarsScreen(contentPadding)
         CatalogScreen.Snackbar -> SnackbarScreen(contentPadding)
         CatalogScreen.DialogsSheets -> DialogsSheetsScreen(contentPadding)
+        CatalogScreen.States -> StatesScreen(contentPadding)
+        CatalogScreen.Skeletons -> SkeletonsScreen(contentPadding)
     }
 }

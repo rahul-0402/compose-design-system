@@ -17,6 +17,8 @@ enum class CatalogScreen(val title: String, val section: Section) {
     Bars("Top app bar and navigation bar", Section.Components),
     Snackbar("Snackbar", Section.Feedback),
     DialogsSheets("Dialogs and bottom sheets", Section.Feedback),
+    States("Empty, loading and error states", Section.Feedback),
+    Skeletons("Skeleton loaders", Section.Feedback),
     ;
 
     enum class Section(val title: String) {
