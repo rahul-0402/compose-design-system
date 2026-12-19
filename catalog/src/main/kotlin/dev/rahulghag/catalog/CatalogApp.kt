@@ -9,10 +9,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import dev.rahulghag.catalog.components.BarsScreen
 import dev.rahulghag.catalog.components.ButtonsScreen
 import dev.rahulghag.catalog.components.CardsScreen
 import dev.rahulghag.catalog.components.ChipsBadgesAvatarsScreen
-import dev.rahulghag.catalog.components.NavigationScreen
+import dev.rahulghag.catalog.components.DialogsSheetsScreen
+import dev.rahulghag.catalog.components.SkeletonsScreen
+import dev.rahulghag.catalog.components.SnackbarScreen
+import dev.rahulghag.catalog.components.StatesScreen
 import dev.rahulghag.catalog.components.TextFieldsScreen
 import dev.rahulghag.catalog.foundations.ColorsScreen
 import dev.rahulghag.catalog.foundations.ElevationScreen
@@ -86,6 +90,10 @@ private fun CatalogContent(screen: CatalogScreen?, contentPadding: PaddingValues
         CatalogScreen.TextFields -> TextFieldsScreen(contentPadding)
         CatalogScreen.Cards -> CardsScreen(contentPadding)
         CatalogScreen.ChipsBadgesAvatars -> ChipsBadgesAvatarsScreen(contentPadding)
-        CatalogScreen.Navigation -> NavigationScreen(contentPadding)
+        CatalogScreen.Bars -> BarsScreen(contentPadding)
+        CatalogScreen.Snackbar -> SnackbarScreen(contentPadding)
+        CatalogScreen.DialogsSheets -> DialogsSheetsScreen(contentPadding)
+        CatalogScreen.States -> StatesScreen(contentPadding)
+        CatalogScreen.Skeletons -> SkeletonsScreen(contentPadding)
     }
 }

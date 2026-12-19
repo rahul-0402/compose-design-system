@@ -28,6 +28,9 @@ internal fun DsColors.toMaterialColorScheme(): ColorScheme {
         surfaceVariant = surfaceVariant,
         onSurfaceVariant = onSurfaceVariant,
         outline = outline,
+        inverseSurface = inverseSurface,
+        inverseOnSurface = onInverseSurface,
+        inversePrimary = inversePrimary,
         error = error,
         onError = onError,
     )

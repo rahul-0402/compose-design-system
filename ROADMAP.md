@@ -16,10 +16,10 @@ Goal: a small, opinionated Compose design system that a real app could adopt —
 - [x] Top app bar and bottom navigation
 
 ## Milestone 3 — Feedback and overlays
-- [ ] Snackbar / toast host
-- [ ] Dialogs and bottom sheets
-- [ ] Empty, loading and error states
-- [ ] Skeleton loaders
+- [x] Snackbar / toast host
+- [x] Dialogs and bottom sheets
+- [x] Empty, loading and error states
+- [x] Skeleton loaders
 
 ## Milestone 4 — Quality
 - [ ] Roborazzi screenshot tests for every component, light + dark, font scale 1.0 and 1.5
