@@ -13,7 +13,7 @@ import dev.rahulghag.designsystem.tokens.DsTypography
 // The token classes don't expose names, so the catalog lists them here.
 // TokenCatalogTest fails when a token is added to the design system but not to these lists.
 
-/** [onColor] is null for roles that are never drawn on, such as `outline`. */
+/** [onColor] is null for roles that are never drawn on, such as `outline` and `inversePrimary`. */
 internal data class ColorRole(val name: String, val color: Color, val onColor: Color?)
 
 internal fun DsColors.roles(): List<ColorRole> = listOf(
@@ -25,6 +25,8 @@ internal fun DsColors.roles(): List<ColorRole> = listOf(
     ColorRole("surface", surface, onSurface),
     ColorRole("surfaceVariant", surfaceVariant, onSurfaceVariant),
     ColorRole("outline", outline, onColor = null),
+    ColorRole("inverseSurface", inverseSurface, onInverseSurface),
+    ColorRole("inversePrimary", inversePrimary, onColor = null),
     ColorRole("error", error, onError),
     ColorRole("success", success, onSuccess),
     ColorRole("warning", warning, onWarning),
