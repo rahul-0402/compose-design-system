@@ -13,7 +13,7 @@ Goal: a small, opinionated Compose design system that a real app could adopt —
 - [x] Text fields (with error, helper text, character counter)
 - [x] Cards and list items
 - [x] Chips, badges, avatars
-- [ ] Top app bar and bottom navigation
+- [x] Top app bar and bottom navigation
 
 ## Milestone 3 — Feedback and overlays
 - [ ] Snackbar / toast host
