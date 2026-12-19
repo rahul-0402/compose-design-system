@@ -37,5 +37,6 @@ dependencyResolutionManagement {
 
 rootProject.name = "compose-design-system"
 include(":designsystem")
+include(":catalog")
 
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
