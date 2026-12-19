@@ -12,4 +12,5 @@ plugins {
 
 dependencies {
     kover(projects.designsystem)
+    kover(projects.catalog)
 }
