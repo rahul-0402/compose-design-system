@@ -3,7 +3,7 @@
 Goal: a small, opinionated Compose design system that a real app could adopt — tokens first, components second, every component covered by screenshot tests, published to Maven Central.
 
 ## Milestone 1 — Foundations
-- [ ] Project setup using the conventions from [android-build-logic](https://github.com/rahul-0402/android-build-logic)
+- [x] Project setup using the conventions from [android-build-logic](https://github.com/rahul-0402/android-build-logic)
 - [ ] Tokens: color (light/dark), typography, spacing, shape, elevation
 - [ ] `AppTheme` with `CompositionLocal`s for tokens, Material 3 interop
 - [ ] Catalog app skeleton (one screen per component)
