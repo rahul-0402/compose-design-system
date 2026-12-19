@@ -1,8 +1,6 @@
 package dev.rahulghag.catalog.home
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -11,6 +9,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import dev.rahulghag.catalog.CatalogScreen
+import dev.rahulghag.designsystem.components.DsListItem
 import dev.rahulghag.designsystem.theme.AppTheme
 
 @Composable
@@ -33,7 +32,7 @@ internal fun HomeScreen(onOpen: (CatalogScreen) -> Unit, contentPadding: Padding
                 }
             }
             items(screens, key = { it.name }, contentType = { "entry" }) { screen ->
-                EntryRow(screen.title, onClick = { onOpen(screen) })
+                DsListItem(headline = screen.title, onClick = { onOpen(screen) })
                 HorizontalDivider(color = AppTheme.colors.surfaceVariant)
             }
         }
@@ -52,18 +51,5 @@ private fun SectionHeader(title: String) {
             top = AppTheme.spacing.xl,
             bottom = AppTheme.spacing.sm,
         ),
-    )
-}
-
-@Composable
-private fun EntryRow(title: String, onClick: () -> Unit) {
-    Text(
-        text = title,
-        style = AppTheme.typography.bodyLarge,
-        color = AppTheme.colors.onBackground,
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick)
-            .padding(horizontal = AppTheme.spacing.lg, vertical = AppTheme.spacing.lg),
     )
 }

@@ -11,7 +11,7 @@ Goal: a small, opinionated Compose design system that a real app could adopt —
 ## Milestone 2 — Core components
 - [x] Buttons (primary, secondary, tertiary, destructive; loading + disabled states)
 - [x] Text fields (with error, helper text, character counter)
-- [ ] Cards and list items
+- [x] Cards and list items
 - [ ] Chips, badges, avatars
 - [ ] Top app bar and bottom navigation
 
