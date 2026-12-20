@@ -32,14 +32,16 @@ jobs:
       - name: Check formatting
         run: ./gradlew spotlessCheck
 
-      - name: Build, lint and unit test
-        run: ./gradlew build -PwarningsAsErrors=true --stacktrace
+      # roborazzi.test.verify makes the unit-test run compare every screenshot against src/test/screenshots.
+      # The coverage step passes it too, so Gradle reuses that test run instead of rendering everything again.
+      - name: Build, lint, unit and screenshot tests
+        run: ./gradlew build -PwarningsAsErrors=true -Proborazzi.test.verify=true --stacktrace
 
       - name: Check dependency health
         run: ./gradlew buildHealth
 
       - name: Coverage minimum
-        run: ./gradlew :koverXmlReportCoverage :koverVerifyCoverage
+        run: ./gradlew :koverXmlReportCoverage :koverVerifyCoverage -Proborazzi.test.verify=true
 
       - name: Collect lint SARIF reports
         if: always()
@@ -67,3 +69,12 @@ jobs:
             build/reports/
             **/build/reports/
             **/build/test-results/
+
+      # Actual and diff images for every screenshot that didn't match its golden.
+      - name: Upload screenshot diffs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshot-diffs
+          path: designsystem/build/outputs/roborazzi/
+          if-no-files-found: ignore
