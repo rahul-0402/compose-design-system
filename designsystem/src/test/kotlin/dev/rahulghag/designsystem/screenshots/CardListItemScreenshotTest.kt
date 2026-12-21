@@ -28,7 +28,7 @@ class CardListItemScreenshotTest(variant: ScreenshotVariant) : ScreenshotTest(va
         DsListItem(
             headline = "Asha Rao",
             supporting = "Leading avatar, trailing badge",
-            leading = { DsAvatar(name = "Asha Rao") },
+            leading = { DsAvatar(name = "Asha Rao", contentDescription = null) },
             trailing = { DsBadge(count = 4) },
             onClick = {},
         )
