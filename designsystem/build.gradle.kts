@@ -13,3 +13,7 @@ dependencies {
     api(libs.androidx.compose.material3)
     implementation(libs.kotlinx.coroutines.core)
 }
+
+composeCompiler {
+    stabilityConfigurationFiles.add(layout.projectDirectory.file("compose-stability.conf"))
+}
