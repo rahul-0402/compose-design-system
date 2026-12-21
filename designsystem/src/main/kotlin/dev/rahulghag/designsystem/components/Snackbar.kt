@@ -22,6 +22,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalAccessibilityManager
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -95,7 +96,7 @@ fun DsSnackbar(data: DsSnackbarData, modifier: Modifier = Modifier) {
                 Text(
                     text = data.message,
                     style = AppTheme.typography.bodyMedium,
-                    maxLines = 2,
+                    maxLines = snackbarMessageMaxLines(LocalDensity.current.fontScale),
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier
                         .weight(1f)
