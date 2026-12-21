@@ -16,10 +16,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
+import dev.rahulghag.designsystem.R
 import dev.rahulghag.designsystem.theme.AppTheme
 
 /**
@@ -62,7 +64,11 @@ fun DsSkeletonText(lines: Int, modifier: Modifier = Modifier, lineHeight: Dp = A
 
 /** Groups skeletons into one accessibility node that reads [description]. */
 @Composable
-fun DsSkeletonGroup(modifier: Modifier = Modifier, description: String = "Loading", content: @Composable () -> Unit) {
+fun DsSkeletonGroup(
+    modifier: Modifier = Modifier,
+    description: String = stringResource(R.string.designsystem_loading),
+    content: @Composable () -> Unit,
+) {
     Box(modifier.semantics(mergeDescendants = true) { contentDescription = description }) { content() }
 }
 
