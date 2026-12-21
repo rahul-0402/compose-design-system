@@ -3,6 +3,7 @@ package dev.rahulghag.designsystem.accessibility
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -67,7 +68,7 @@ class TouchTargetTest {
 
     @Test
     fun cardsAndListItems() = check {
-        DsCard(onClick = {}) { DsListItem(headline = "Weekly summary") }
+        DsCard(onClick = {}) { Text("Weekly summary") }
         DsListItem(headline = "Inbox", supporting = "3 unread", onClick = {})
     }
 

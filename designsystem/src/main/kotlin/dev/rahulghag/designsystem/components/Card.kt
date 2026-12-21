@@ -21,6 +21,10 @@ enum class CardStyle {
 /**
  * A container for one piece of content. Pass [onClick] to make the whole card one tap target;
  * it then gets the button role, a ripple and keyboard focus.
+ *
+ * A clickable card reads its text as its label. Don't put a [DsListItem] in one: the list item
+ * merges its own text into a separate node, so TalkBack stops on a card with no label and then on
+ * the row. Use plain text, or make the list item itself clickable instead of the card.
  */
 @Composable
 fun DsCard(
