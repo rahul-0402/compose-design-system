@@ -29,6 +29,9 @@ enum class AvatarSize(internal val size: Dp) {
  * A round avatar. Shows [image] when given, otherwise the person's initials on a colour derived
  * from [name]. The design system doesn't load images: pass a painter from Coil or similar, and
  * pass `null` while it loads or if it fails so the initials show instead of an empty circle.
+ *
+ * TalkBack reads [contentDescription], the name by default. Pass `null` when the name is already
+ * shown next to the avatar, such as in a [DsListItem], so it isn't read twice.
  */
 @Composable
 fun DsAvatar(
@@ -36,6 +39,7 @@ fun DsAvatar(
     modifier: Modifier = Modifier,
     size: AvatarSize = AvatarSize.Medium,
     image: Painter? = null,
+    contentDescription: String? = name,
 ) {
     val colors = AppTheme.colors
     val palette = listOf(
@@ -47,7 +51,15 @@ fun DsAvatar(
     val base = modifier
         .size(size.size)
         .clip(AppTheme.shapes.full)
-        .semantics { contentDescription = name }
+        .then(
+            if (contentDescription !=
+                null
+            ) {
+                Modifier.semantics { this.contentDescription = contentDescription }
+            } else {
+                Modifier
+            },
+        )
 
     if (image != null) {
         Image(painter = image, contentDescription = null, modifier = base, contentScale = ContentScale.Crop)

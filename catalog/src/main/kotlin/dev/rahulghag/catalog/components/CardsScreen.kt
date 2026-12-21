@@ -63,7 +63,7 @@ private fun ListItemsCard() {
         DsListItem(
             headline = "Rahul Ghag",
             supporting = "Leading content",
-            leading = { DsAvatar(name = "Rahul Ghag") },
+            leading = { DsAvatar(name = "Rahul Ghag", contentDescription = null) },
             onClick = {},
         )
         HorizontalDivider(color = AppTheme.colors.surfaceVariant)

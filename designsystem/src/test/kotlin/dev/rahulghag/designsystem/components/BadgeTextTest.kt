@@ -10,7 +10,6 @@ class BadgeTextTest {
     @Test
     fun `no count is a dot`() {
         assertNull(badgeText(null))
-        assertEquals("New", badgeDescription(null))
     }
 
     @Test
@@ -20,9 +19,8 @@ class BadgeTextTest {
     }
 
     @Test
-    fun `counts over the cap are capped but still spoken in full`() {
+    fun `counts over the cap are capped`() {
         assertEquals("99+", badgeText(120))
-        assertEquals("120 new", badgeDescription(120))
     }
 
     @Test

@@ -11,8 +11,10 @@ import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.semantics
+import dev.rahulghag.designsystem.R
 import dev.rahulghag.designsystem.theme.AppTheme
 
 /**
@@ -35,7 +37,12 @@ fun DsTextField(
 ) {
     val supporting = supportingText(helperText, errorText, state.text.length, maxLength)
     val colors = AppTheme.colors
-    val errorDescription = errorText ?: if (supporting.isError) "Over $maxLength characters" else null
+    val overLimit = if (supporting.isError && maxLength != null) {
+        pluralStringResource(R.plurals.designsystem_over_character_limit, maxLength, maxLength)
+    } else {
+        null
+    }
+    val errorDescription = errorText ?: overLimit
 
     OutlinedTextField(
         state = state,

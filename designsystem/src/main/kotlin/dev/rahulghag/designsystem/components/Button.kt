@@ -12,9 +12,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
+import dev.rahulghag.designsystem.R
 import dev.rahulghag.designsystem.theme.AppTheme
 
 /**
@@ -36,9 +38,11 @@ fun DsButton(
     val colors = remember(tokens, variant) { tokens.buttonColors(variant) }
     val horizontalPadding = if (variant == ButtonVariant.Tertiary) AppTheme.spacing.md else AppTheme.spacing.xl
 
+    val loadingDescription = stringResource(R.string.designsystem_loading)
+
     MaterialButton(
         onClick = { if (!loading) onClick() },
-        modifier = modifier.semantics { if (loading) stateDescription = "Loading" },
+        modifier = modifier.semantics { if (loading) stateDescription = loadingDescription },
         enabled = enabled,
         shape = AppTheme.shapes.full,
         colors = ButtonDefaults.buttonColors(
