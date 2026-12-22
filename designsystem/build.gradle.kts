@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.convention.android.library)
     alias(libs.plugins.convention.android.compose)
     alias(libs.plugins.convention.android.screenshot)
+    alias(libs.plugins.convention.android.abi)
 }
 
 android {
