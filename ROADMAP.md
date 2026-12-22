@@ -25,7 +25,7 @@ Goal: a small, opinionated Compose design system that a real app could adopt —
 - [x] Roborazzi screenshot tests for every component, light + dark, font scale 1.0 and 1.5
 - [x] Accessibility: content descriptions, touch targets, contrast checks
 - [x] Compose stability report clean (no unstable params in public API)
-- [ ] Binary compatibility validator on the public API
+- [x] Binary compatibility validator on the public API
 
 ## Milestone 5 — Release
 - [ ] Publish to Maven Central

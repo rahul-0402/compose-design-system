@@ -71,6 +71,24 @@ With strong skipping (the default since Kotlin 2.0.20) every restartable composa
 
 When the compiler can't infer a type that is effectively stable, list it in [`designsystem/compose-stability.conf`](designsystem/compose-stability.conf) with the reason. Today that's only `Painter`.
 
+## Binary compatibility
+
+The public ABI of `:designsystem` is committed in [`designsystem/api/designsystem.api`](designsystem/api/designsystem.api). `check` (and so `build` and CI) fails when the compiled release classes stop matching it, with a diff of what changed.
+
+```bash
+./gradlew :designsystem:apiCheck   # compare (runs as part of check)
+./gradlew :designsystem:apiDump    # accept an intended change, then commit the file
+```
+
+This is a bytecode check, not a source check, and the difference matters for composables. Adding a parameter with a default value still compiles for every caller, but it changes the JVM method descriptor. An app that gets a newer version of this library through another dependency, without recompiling its own code, then crashes with `NoSuchMethodError`. The dump shows that as a changed line. To add a parameter without breaking anyone, keep the old function as a `@Deprecated(level = HIDDEN)` overload that calls the new one.
+
+Additions fail the check too, so every new public declaration shows up in review. The check comes from `convention.android.abi` in android-build-logic. It exists because the Kotlin Gradle plugin's `abiValidation` doesn't see classes compiled by AGP's built-in Kotlin yet.
+
+Known limitations:
+
+- The token classes (`DsColors`, `DsTypography`, `DsSpacing`, `DsShapes`, `DsElevation`) are data classes, so their constructors, `copy()` and `componentN()` are public ABI. Adding a token changes all three, which breaks binary compatibility. That needs fixing before 1.0.
+- Only the release variant is checked, since that's the one that gets published.
+
 ## Catalog
 
 ```bash
