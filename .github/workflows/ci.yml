@@ -32,6 +32,9 @@ jobs:
       - name: Check formatting
         run: ./gradlew spotlessCheck
 
+      - name: Gallery matches the goldens
+        run: python3 scripts/check-gallery.py
+
       # roborazzi.test.verify makes the unit-test run compare every screenshot against src/test/screenshots.
       # The coverage step passes it too, so Gradle reuses that test run instead of rendering everything again.
       - name: Build, lint, unit and screenshot tests

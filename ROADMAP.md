@@ -29,5 +29,5 @@ Goal: a small, opinionated Compose design system that a real app could adopt —
 
 ## Milestone 5 — Release
 - [x] Publish to Maven Central
-- [ ] Docs site / README gallery with screenshots
+- [x] Docs site / README gallery with screenshots
 - [ ] v1.0.0 release
