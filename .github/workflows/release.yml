@@ -1,0 +1,71 @@
+name: Release
+
+# Pushing a v* tag uploads a signed deployment to the Central Portal. It isn't public until someone
+# clicks Publish there: Maven Central never deletes a release, so a person looks at it first.
+on:
+  push:
+    tags: ['v*']
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+      ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+      ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.SIGNING_KEY }}
+      ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.SIGNING_KEY_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # Fail before building anything: an unsigned upload is rejected by Central anyway, but only after
+      # a 20-minute build.
+      - name: Check secrets
+        run: |
+          for name in ORG_GRADLE_PROJECT_mavenCentralUsername ORG_GRADLE_PROJECT_mavenCentralPassword \
+                      ORG_GRADLE_PROJECT_signingInMemoryKey ORG_GRADLE_PROJECT_signingInMemoryKeyPassword; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Missing secret for $name. See docs/releasing.md."
+              exit 1
+            fi
+          done
+
+      - name: Check the tag matches VERSION_NAME
+        run: |
+          version=$(grep '^VERSION_NAME=' gradle.properties | cut -d= -f2)
+          case "$version" in
+            *-SNAPSHOT) echo "::error::VERSION_NAME is $version. Release from a commit with the release version."; exit 1 ;;
+          esac
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME doesn't match VERSION_NAME=$version."
+            exit 1
+          fi
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: true
+
+      - name: Build, lint, unit and screenshot tests
+        run: ./gradlew build -PwarningsAsErrors=true -Proborazzi.test.verify=true
+
+      - name: Check the publication
+        run: |
+          ./gradlew :designsystem:publishToMavenLocal
+          scripts/check-publication.sh
+
+      # The signing key is read as a Gradle property at configuration time. Gradle encrypts cache entries,
+      # but a once-per-release task gains nothing from the cache, so the key isn't stored at all.
+      - name: Upload to the Central Portal
+        run: ./gradlew :designsystem:publishToMavenCentral --no-configuration-cache
