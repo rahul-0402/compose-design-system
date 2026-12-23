@@ -28,6 +28,6 @@ Goal: a small, opinionated Compose design system that a real app could adopt —
 - [x] Binary compatibility validator on the public API
 
 ## Milestone 5 — Release
-- [ ] Publish to Maven Central
+- [x] Publish to Maven Central
 - [ ] Docs site / README gallery with screenshots
 - [ ] v1.0.0 release

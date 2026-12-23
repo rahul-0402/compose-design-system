@@ -44,6 +44,12 @@ jobs:
           ./gradlew :designsystem:compileReleaseKotlin -PcomposeReports=true --rerun
           scripts/check-compose-stability.sh designsystem/build/compose/reports designsystem
 
+      # Builds the exact files a release uploads (minus signatures) and checks the POM and Gradle metadata.
+      - name: Check the publication
+        run: |
+          ./gradlew :designsystem:publishToMavenLocal
+          scripts/check-publication.sh
+
       - name: Check dependency health
         run: ./gradlew buildHealth
 
