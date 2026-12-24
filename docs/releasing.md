@@ -22,10 +22,12 @@ android-build-logic.
 
 ## Each release
 
-1. On a branch, set `VERSION_NAME` in `gradle.properties` to the release version (no `-SNAPSHOT`) and merge it.
+1. On a branch, set `VERSION_NAME` in `gradle.properties` to the release version (no `-SNAPSHOT`), add the
+   version to [CHANGELOG.md](../CHANGELOG.md), and merge it. `buildLogic.version` has to be an android-build-logic
+   tag (`v1.1.0`), not a commit.
 2. Tag the merge commit and push the tag: `git tag v1.0.0 && git push origin v1.0.0`.
-3. The [Release](../.github/workflows/release.yml) workflow checks the tag against `VERSION_NAME`, runs the CI
-   checks and uploads a signed deployment.
+3. The [Release](../.github/workflows/release.yml) workflow checks the tag against `VERSION_NAME` and that
+   android-build-logic is pinned to a tag, runs the CI checks and uploads a signed deployment.
 4. In the Portal, open Deployments, check the files, and click Publish. It reaches Maven Central in about
    half an hour.
 5. Bump `VERSION_NAME` to the next `-SNAPSHOT`.
