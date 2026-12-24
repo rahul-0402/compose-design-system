@@ -32,6 +32,7 @@ There's no `build-logic/` here. Convention plugins and the `libs` version catalo
 - Accessibility is part of the component: 48dp touch targets, roles and state descriptions, merged semantics where a row reads as one item.
 - Logic that can be pulled out of a composable (colour mapping, text rules) goes in a plain `internal` function with a JUnit 5 test. Composables are excluded from coverage and covered by Roborazzi screenshot tests instead: add a `ScreenshotTest` subclass for every new component. Goldens are recorded on CI only, via the `record-screenshots` PR label; never commit locally recorded PNGs.
 - Public API changes show up in `designsystem/api/designsystem.api`; `apiCheck` fails until it's regenerated with `apiDump`. Don't add parameters to an existing public composable without keeping the old signature as a hidden deprecated overload.
+- Token classes (`DsColors` etc.) are plain classes with hand-written `equals` / `hashCode` / `toString` / `copy`, not data classes. To add a token, follow `docs/adr/0002-token-classes.md`.
 - Library resources must use the `designsystem_` prefix (enforced by the convention plugin).
 - Every new component gets a `CatalogScreen` entry and a page; the exhaustive `when` in `CatalogApp.kt` won't compile without one.
 - Every screenshot test also gets an entry in `docs/components.md` (light and dark golden, a short note, a snippet). `scripts/check-gallery.py` fails in CI without one.
