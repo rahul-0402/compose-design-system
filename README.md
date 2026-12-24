@@ -11,18 +11,17 @@ Design tokens, theming and Jetpack Compose components, with screenshot tests and
 Every component, in light and dark, with a usage snippet: [docs/components.md](docs/components.md). The images are
 the screenshot-test goldens, so they can't drift from what the code renders.
 
-Work in progress — see [ROADMAP.md](ROADMAP.md).
+What changed in each release: [CHANGELOG.md](CHANGELOG.md).
 
 ## Using it
 
 ```kotlin
 dependencies {
-    implementation("io.github.rahul-0402:compose-design-system:<version>")
+    implementation("io.github.rahul-0402:compose-design-system:1.0.0")
 }
 ```
 
-Not on Maven Central yet: the first release is v1.0.0. Until then, `./gradlew :designsystem:publishToMavenLocal`
-and add `mavenLocal()` to try it. Each Compose dependency is published with the version it was built and tested
+From `mavenCentral()`, minSdk 26. Each Compose dependency is published with the version it was built and tested
 against, so the library doesn't need your Compose BOM and doesn't force its own on you. How releases work:
 [docs/releasing.md](docs/releasing.md).
 
@@ -126,8 +125,7 @@ Known limitations:
 
 - `ui-tooling-preview` is a runtime dependency of the AAR because the Compose convention adds it as
   `implementation` for `@Preview`. It's small and every Compose app already has it, but it shouldn't be there.
-- Nothing has been uploaded yet. The release workflow has only been checked up to the upload step; the first real
-  run is v1.0.0.
+- v1.0.0 is the first upload. Before it, the release workflow had only been checked up to the upload step.
 
 ## Catalog
 
