@@ -4,6 +4,19 @@ Design tokens, theming and Jetpack Compose components, with screenshot tests and
 
 Work in progress — see [ROADMAP.md](ROADMAP.md).
 
+## Using it
+
+```kotlin
+dependencies {
+    implementation("io.github.rahul-0402:compose-design-system:<version>")
+}
+```
+
+Not on Maven Central yet: the first release is v1.0.0. Until then, `./gradlew :designsystem:publishToMavenLocal`
+and add `mavenLocal()` to try it. Each Compose dependency is published with the version it was built and tested
+against, so the library doesn't need your Compose BOM and doesn't force its own on you. How releases work:
+[docs/releasing.md](docs/releasing.md).
+
 ## Build
 
 The build setup (SDK levels, Compose, formatting, lint, tests, coverage, dependency checks) comes from
@@ -88,6 +101,22 @@ Known limitations:
 
 - The token classes (`DsColors`, `DsTypography`, `DsSpacing`, `DsShapes`, `DsElevation`) are data classes, so their constructors, `copy()` and `componentN()` are public ABI. Adding a token changes all three, which breaks binary compatibility. That needs fixing before 1.0.
 - Only the release variant is checked, since that's the one that gets published.
+
+## Publishing
+
+`convention.publishing` from android-build-logic publishes the `release` variant with sources and a Dokka javadoc
+jar. CI runs `publishToMavenLocal` and [`scripts/check-publication.sh`](scripts/check-publication.sh) on every PR, so a
+broken POM shows up before a release. A `v*` tag runs the [release workflow](.github/workflows/release.yml), which
+uploads a signed, staged deployment to the Central Portal; it goes public only after a manual Publish click there.
+Details and the secrets it needs: [docs/releasing.md](docs/releasing.md). The coordinates are explained in
+[ADR 0001](docs/adr/0001-maven-coordinates.md).
+
+Known limitations:
+
+- `ui-tooling-preview` is a runtime dependency of the AAR because the Compose convention adds it as
+  `implementation` for `@Preview`. It's small and every Compose app already has it, but it shouldn't be there.
+- Nothing has been uploaded yet. The release workflow has only been checked up to the upload step; the first real
+  run is v1.0.0.
 
 ## Catalog
 
