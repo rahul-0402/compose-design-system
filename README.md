@@ -110,7 +110,7 @@ Additions fail the check too, so every new public declaration shows up in review
 
 Known limitations:
 
-- The token classes (`DsColors`, `DsTypography`, `DsSpacing`, `DsShapes`, `DsElevation`) are data classes, so their constructors, `copy()` and `componentN()` are public ABI. Adding a token changes all three, which breaks binary compatibility. That needs fixing before 1.0.
+- Adding a token to `DsColors`, `DsTypography`, `DsSpacing`, `DsShapes` or `DsElevation` changes their constructor and `copy()`. They're plain classes rather than data classes so the old signatures can stay behind as hidden overloads; [ADR 0002](docs/adr/0002-token-classes.md) has the steps.
 - Only the release variant is checked, since that's the one that gets published.
 
 ## Publishing
