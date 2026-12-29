@@ -37,6 +37,13 @@ jobs:
       - name: Build, lint, unit and screenshot tests
         run: ./gradlew build -PwarningsAsErrors=true -Proborazzi.test.verify=true --stacktrace
 
+      # Strong skipping makes every composable skippable, so the check reads each parameter's inferred stability
+      # from the compiler reports. --rerun because a cached or incremental compile can leave stale reports behind.
+      - name: Compose stability
+        run: |
+          ./gradlew :designsystem:compileReleaseKotlin -PcomposeReports=true --rerun
+          scripts/check-compose-stability.sh designsystem/build/compose/reports designsystem
+
       - name: Check dependency health
         run: ./gradlew buildHealth
 
