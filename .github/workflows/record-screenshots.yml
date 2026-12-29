@@ -1,0 +1,56 @@
+name: Record screenshots
+
+# Goldens have to come from the same Linux runner that verifies them: font hinting and anti-aliasing differ
+# between macOS, Windows and Linux, so images recorded on a laptop never match CI byte for byte.
+# Add the `record-screenshots` label to a PR to re-record every golden and commit them to its branch.
+on:
+  pull_request:
+    types: [labeled]
+
+concurrency:
+  group: record-screenshots-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  record:
+    if: github.event.label.name == 'record-screenshots' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write # push the recorded goldens
+      pull-requests: write # remove the label afterwards
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: true
+
+      - name: Record
+        run: ./gradlew :designsystem:recordRoborazziDebug
+
+      - name: Commit changed goldens
+        run: |
+          git add designsystem/src/test/screenshots
+          if git diff --cached --quiet; then
+            echo "Goldens are up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "test(screenshots): record goldens"
+          git push
+
+      # Commits pushed with GITHUB_TOKEN don't trigger CI, so the label comes off and the next push verifies.
+      - name: Remove label
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X DELETE "repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/labels/record-screenshots" || true

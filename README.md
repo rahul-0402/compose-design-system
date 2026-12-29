@@ -26,6 +26,22 @@ Requires JDK 17+ and the Android SDK (API 37.2).
 | `:designsystem` | Tokens, theme and components |
 | `:catalog` | App with one page per token group and component, light/dark toggle |
 
+## Screenshot tests
+
+Every component has [Roborazzi](https://github.com/takahirom/roborazzi) screenshots in light and dark, at font scale 1.0 and 1.5, rendered on Robolectric. Goldens live in [`designsystem/src/test/screenshots`](designsystem/src/test/screenshots), so a visual change shows up as an image diff in the PR.
+
+```bash
+./gradlew :designsystem:testDebugUnitTest      # renders every screenshot, doesn't compare
+./gradlew :designsystem:verifyRoborazziDebug   # fails on any pixel difference (CI runs this)
+```
+
+Don't record goldens locally. Font rendering differs between macOS and the Linux CI runner, so a golden recorded on a laptop fails CI. To accept an intentional change, add the `record-screenshots` label to the PR: a workflow re-records every golden on CI and commits them to the branch. Review the image diff, then push anything to re-run CI.
+
+Known limitations:
+
+- Infinite animations are disabled under Compose's test clock, so progress indicators and skeleton pulses are captured at their first frame. Their size, colour and placement are still checked; the motion isn't.
+- Robolectric 4.18 renders on API 36 while the library targets 37 (pinned in `designsystem/src/test/resources/robolectric.properties`).
+
 ## Catalog
 
 ```bash

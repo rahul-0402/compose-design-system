@@ -22,7 +22,7 @@ Goal: a small, opinionated Compose design system that a real app could adopt —
 - [x] Skeleton loaders
 
 ## Milestone 4 — Quality
-- [ ] Roborazzi screenshot tests for every component, light + dark, font scale 1.0 and 1.5
+- [x] Roborazzi screenshot tests for every component, light + dark, font scale 1.0 and 1.5
 - [ ] Accessibility: content descriptions, touch targets, contrast checks
 - [ ] Compose stability report clean (no unstable params in public API)
 - [ ] Binary compatibility validator on the public API

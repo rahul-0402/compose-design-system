@@ -9,10 +9,11 @@ Jetpack Compose design system: tokens, `AppTheme`, components, and a catalog app
 ./gradlew build -PwarningsAsErrors=true      # compile, lint, unit tests
 ./gradlew buildHealth                        # dependency analysis: unused / undeclared deps fail
 ./gradlew :koverVerifyCoverage               # merged line coverage minimum (coverage.minLines)
+./gradlew :designsystem:verifyRoborazziDebug # screenshot tests against src/test/screenshots
 ./gradlew :catalog:installDebug              # run the catalog on a device
 ```
 
-CI runs all four checks; a change is done when they pass locally. Needs JDK 17+ and Android SDK platform 37.2 (`sdk.dir` in `local.properties`). If the build OOMs, add `--max-workers=2`.
+CI runs the build, buildHealth, coverage and screenshot checks; a change is done when they pass locally (screenshots: when CI passes). Needs JDK 17+ and Android SDK platform 37.2 (`sdk.dir` in `local.properties`). If the build OOMs, add `--max-workers=2`.
 
 ## Build setup
 
@@ -28,7 +29,7 @@ There's no `build-logic/` here. Convention plugins and the `libs` version catalo
 - Components are named `Ds*` (`DsButton`, `DsCard`), take `modifier: Modifier = Modifier` as the first optional parameter, and read tokens only through `AppTheme.colors` / `.typography` / `.spacing` / `.shapes` / `.elevation`. No hard-coded colours or dp values except named private constants.
 - Wrap Material 3 for behaviour (ripple, focus, touch targets, semantics); style it from tokens.
 - Accessibility is part of the component: 48dp touch targets, roles and state descriptions, merged semantics where a row reads as one item.
-- Logic that can be pulled out of a composable (colour mapping, text rules) goes in a plain `internal` function with a JUnit 5 test. Composables are excluded from coverage; screenshot tests (Roborazzi) are planned for Milestone 4.
+- Logic that can be pulled out of a composable (colour mapping, text rules) goes in a plain `internal` function with a JUnit 5 test. Composables are excluded from coverage and covered by Roborazzi screenshot tests instead: add a `ScreenshotTest` subclass for every new component. Goldens are recorded on CI only, via the `record-screenshots` PR label; never commit locally recorded PNGs.
 - Library resources must use the `designsystem_` prefix (enforced by the convention plugin).
 - Every new component gets a `CatalogScreen` entry and a page; the exhaustive `when` in `CatalogApp.kt` won't compile without one.
 - Minimal comments, explaining why rather than what. No emojis in code.
