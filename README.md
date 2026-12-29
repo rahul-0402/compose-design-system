@@ -58,6 +58,19 @@ Known limitations:
 - The checks run on Robolectric, not on a device with TalkBack on. Focus order and what TalkBack actually announces are still checked by hand in the catalog.
 - Contrast is checked on token pairs, not on rendered pixels, so a component that draws a colour on a container the tests don't list won't be caught.
 
+## Compose stability
+
+Every composable in `:designsystem` is skippable and every parameter is inferred as stable. CI enforces it:
+
+```bash
+./gradlew :designsystem:compileReleaseKotlin -PcomposeReports=true --rerun
+scripts/check-compose-stability.sh designsystem/build/compose/reports designsystem
+```
+
+With strong skipping (the default since Kotlin 2.0.20) every restartable composable is skippable, so skippability alone proves nothing. What still matters is how a parameter is compared: stable types with `equals()`, everything else by identity. An unstable `List` parameter skips only when the caller passes the same instance, which a caller building a list inline never does. So the script fails on any parameter that isn't `stable`.
+
+When the compiler can't infer a type that is effectively stable, list it in [`designsystem/compose-stability.conf`](designsystem/compose-stability.conf) with the reason. Today that's only `Painter`.
+
 ## Catalog
 
 ```bash
