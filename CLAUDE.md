@@ -34,6 +34,7 @@ There's no `build-logic/` here. Convention plugins and the `libs` version catalo
 - Public API changes show up in `designsystem/api/designsystem.api`; `apiCheck` fails until it's regenerated with `apiDump`. Don't add parameters to an existing public composable without keeping the old signature as a hidden deprecated overload.
 - Library resources must use the `designsystem_` prefix (enforced by the convention plugin).
 - Every new component gets a `CatalogScreen` entry and a page; the exhaustive `when` in `CatalogApp.kt` won't compile without one.
+- Every screenshot test also gets an entry in `docs/components.md` (light and dark golden, a short note, a snippet). `scripts/check-gallery.py` fails in CI without one.
 - Minimal comments, explaining why rather than what. No emojis in code.
 
 ## Git and PRs

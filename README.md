@@ -2,6 +2,15 @@
 
 Design tokens, theming and Jetpack Compose components, with screenshot tests and a catalog app.
 
+<p>
+  <img src="designsystem/src/test/screenshots/button_variants_light.png" width="260" alt="Buttons">
+  <img src="designsystem/src/test/screenshots/textfield_states_dark.png" width="260" alt="Text fields, dark theme">
+  <img src="designsystem/src/test/screenshots/list_items_light.png" width="260" alt="List items">
+</p>
+
+Every component, in light and dark, with a usage snippet: [docs/components.md](docs/components.md). The images are
+the screenshot-test goldens, so they can't drift from what the code renders.
+
 Work in progress — see [ROADMAP.md](ROADMAP.md).
 
 ## Using it
@@ -47,6 +56,8 @@ Every component has [Roborazzi](https://github.com/takahirom/roborazzi) screensh
 ./gradlew :designsystem:testDebugUnitTest      # renders every screenshot, doesn't compare
 ./gradlew :designsystem:verifyRoborazziDebug   # fails on any pixel difference (CI runs this)
 ```
+
+The same goldens are the [component gallery](docs/components.md). `scripts/check-gallery.py` (run in CI) fails when a golden has no gallery entry or the docs point at an image that doesn't exist.
 
 Don't record goldens locally. Font rendering differs between macOS and the Linux CI runner, so a golden recorded on a laptop fails CI. To accept an intentional change, add the `record-screenshots` label to the PR: a workflow re-records every golden on CI and commits them to the branch. Review the image diff, then push anything to re-run CI.
 
