@@ -9,9 +9,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import dev.rahulghag.designsystem.R
 import dev.rahulghag.designsystem.theme.AppTheme
 
 /**
@@ -24,7 +27,12 @@ fun DsBadge(modifier: Modifier = Modifier, count: Int? = null) {
     require(count == null || count > 0) { "Hide the badge instead of showing a count of $count" }
     val colors = AppTheme.colors
     val text = badgeText(count)
-    val description = badgeDescription(count)
+    // The full number, so TalkBack says "120 new" and not "99 plus".
+    val description = if (count == null) {
+        stringResource(R.string.designsystem_badge_new)
+    } else {
+        pluralStringResource(R.plurals.designsystem_badge_count, count, count)
+    }
     val semantics = Modifier.semantics { contentDescription = description }
     if (text == null) {
         Box(

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Text that only screen readers hear, plus default labels. Apps translate these by overriding the names. -->
+<resources>
+    <string name="designsystem_navigate_up">Navigate up</string>
+    <string name="designsystem_dismiss">Dismiss</string>
+    <string name="designsystem_loading">Loading</string>
+    <string name="designsystem_try_again">Try again</string>
+    <!-- %1$s is the chip's label, e.g. "Remove Kotlin". -->
+    <string name="designsystem_remove_chip">Remove %1$s</string>
+    <!-- Error announced when a text field is past its maxLength and the caller gave no error text. -->
+    <plurals name="designsystem_over_character_limit">
+        <item quantity="one">Over %1$d character</item>
+        <item quantity="other">Over %1$d characters</item>
+    </plurals>
+    <!-- A badge without a count. -->
+    <string name="designsystem_badge_new">New</string>
+    <!-- A badge with a count; the full number, so TalkBack says "120 new" rather than "99 plus". -->
+    <plurals name="designsystem_badge_count">
+        <item quantity="one">%1$d new</item>
+        <item quantity="other">%1$d new</item>
+    </plurals>
+</resources>

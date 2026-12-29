@@ -9,6 +9,3 @@ internal fun badgeText(count: Int?, max: Int = 99): String? {
         else -> count.toString()
     }
 }
-
-/** Spoken form, so TalkBack says "120 new" and not "99 plus". */
-internal fun badgeDescription(count: Int?): String = if (count == null) "New" else "$count new"

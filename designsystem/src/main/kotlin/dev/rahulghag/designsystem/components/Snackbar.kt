@@ -22,7 +22,9 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalAccessibilityManager
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -94,7 +96,7 @@ fun DsSnackbar(data: DsSnackbarData, modifier: Modifier = Modifier) {
                 Text(
                     text = data.message,
                     style = AppTheme.typography.bodyMedium,
-                    maxLines = 2,
+                    maxLines = snackbarMessageMaxLines(LocalDensity.current.fontScale),
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier
                         .weight(1f)
@@ -112,7 +114,7 @@ fun DsSnackbar(data: DsSnackbarData, modifier: Modifier = Modifier) {
                     IconButton(onClick = data::dismiss) {
                         Icon(
                             painter = painterResource(R.drawable.designsystem_ic_close),
-                            contentDescription = "Dismiss",
+                            contentDescription = stringResource(R.string.designsystem_dismiss),
                             modifier = Modifier.size(DismissIconSize),
                         )
                     }

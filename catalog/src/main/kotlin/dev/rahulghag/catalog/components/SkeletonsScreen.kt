@@ -52,7 +52,9 @@ internal fun SkeletonsScreen(contentPadding: PaddingValues, modifier: Modifier =
                         }
                     } else {
                         people.forEach { (name, role) ->
-                            DsListItem(headline = name, supporting = role, leading = { DsAvatar(name = name) })
+                            DsListItem(headline = name, supporting = role, leading = {
+                                DsAvatar(name = name, contentDescription = null)
+                            })
                         }
                     }
                 }

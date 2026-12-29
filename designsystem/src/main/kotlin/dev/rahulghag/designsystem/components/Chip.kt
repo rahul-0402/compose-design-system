@@ -16,6 +16,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
@@ -74,7 +75,7 @@ fun DsInputChip(label: String, onRemove: () -> Unit, modifier: Modifier = Modifi
             IconButton(onClick = onRemove, enabled = enabled) {
                 Icon(
                     painter = painterResource(R.drawable.designsystem_ic_close),
-                    contentDescription = "Remove $label",
+                    contentDescription = stringResource(R.string.designsystem_remove_chip, label),
                     modifier = Modifier.size(RemoveIconSize),
                 )
             }
